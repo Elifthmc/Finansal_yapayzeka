@@ -1,0 +1,24 @@
+import joblib
+
+# 1. MODELİ KAYDETME
+# Eğittiğimiz 'model' nesnesini 'pfe_model.pkl' adıyla kaydediyoruz
+joblib.dump(model, 'pfe_model.pkl')
+
+# 2. VERİ DOLDURUCUYU (IMPUTER) KAYDETME
+# Web arayüzünde eksik veri girilirse aynı mantıkla doldurması için kaydediyoruz
+joblib.dump(imputer, 'pfe_imputer.pkl')
+
+# 3. ÖZELLİK LİSTESİNİ KAYDETME
+# Web panelinde rasyoların sırasının karışmaması için sütun isimlerini kaydediyoruz
+joblib.dump(X.columns.tolist(), 'pfe_features.pkl')
+
+print("--- BAŞARILI: AI Modeli ve Bileşenleri Paketlenerek Kaydedildi ---")
+print("Klasöründe şu dosyaları görmelisin: pfe_model.pkl, pfe_imputer.pkl, pfe_features.pkl")
+
+# Test için dosyaları geri yükleyelim
+yuklenen_model = joblib.load('pfe_model.pkl')
+print(f"Model başarıyla geri yüklendi. Türü: {type(yuklenen_model)}")
+
+# Küçük bir tahmin denemesi (Eğitim setinden rastgele bir satır ile)
+deneme_tahmini = yuklenen_model.predict([X_test[0]])
+print(f"Test Tahmini Başarılı! Sonuç (0=Sağlıklı, 1=İflas): {deneme_tahmini[0]}")
